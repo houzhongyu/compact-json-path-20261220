@@ -1,11 +1,10 @@
 import json, posix
 fn, = posix.listdir('/input')
-hdr, *rows = open('/input/' + fn)
-keys = hdr[:-1].split('.')
-out = open('/output/' + fn[:-2] + 'out', 'w')
-for row in rows:
-    cur = json.loads(row)
-    try:
-        for key in keys: cur = cur.get(key)
-    except: cur = None
-    print(json.dumps(cur, separators=',:', ensure_ascii=0), file=out)
+p,*r=open('/input/'+fn)
+w=open('/output/'+fn[:-2]+'out','w')
+for x in r:
+ x=json.loads(x)
+ try:
+  for k in p[:-1].split('.'):x=x.get(k)
+ except:x=None
+ print(json.dumps(x,separators=',:',ensure_ascii=0),file=w)

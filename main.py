@@ -1,11 +1,11 @@
-import os
-from json import *
-T, = os.listdir('/input')
-line,*t = open('/input/'+T)
-s = open('/output/'+T[:-2]+'out','a')
-for n in t:
-    t=loads(n)
+import json, posix
+fn, = posix.listdir('/input')
+hdr, *rows = open('/input/' + fn)
+keys = hdr[:-1].split('.')
+out = open('/output/' + fn[:-2] + 'out', 'w')
+for row in rows:
+    cur = json.loads(row)
     try:
-        for n in line.strip().split('.'): t=t.get(n)
-    except: t=None
-    print(dumps(t, separators=',:', ensure_ascii=0), file=s)
+        for key in keys: cur = cur.get(key)
+    except: cur = None
+    print(json.dumps(cur, separators=',:', ensure_ascii=0), file=out)

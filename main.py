@@ -1,11 +1,11 @@
 import os
 from json import *
 fn,=os.listdir('/input')
-head, *d = open('/input/' + fn)
-w = open('/output/' + fn[:-2] + 'out', 'w')
-for i in d:
-    d = loads(i)
+line,*v=open('/input/'+fn)
+o=open('/output/'+fn[:-2]+'out','a')
+for k in v:
+    v=loads(k)
     try:
-        for i in head.strip().split('.'): d = d.get(i)
-    except: d = None
-    print(dumps(d, separators=',:', ensure_ascii=0), file=w)
+        for k in line.strip().split('.'): v=v.get(k)
+    except: v=None
+    print(dumps(v, separators=',:', ensure_ascii=0), file=o)
